@@ -20,6 +20,7 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/lib ./lib
 COPY --from=builder /app/src/db ./src/db
 COPY --from=builder /app/auth-schema.ts ./auth-schema.ts
+COPY --from=builder /app/drizzle.config.ts ./drizzle.config.ts
 
 EXPOSE 3000
 

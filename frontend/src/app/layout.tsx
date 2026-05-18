@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono, Manrope, Syne } from 'next/font/google';
+import { JetBrains_Mono, Manrope, Syne, Geist } from 'next/font/google';
 import './globals.css';
+import { cn } from '@/lib/utils';
+import { TooltipProvider } from '@/components/ui/tooltip';
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 const manrope = Manrope({
   variable: '--font-manrope',
@@ -18,8 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'NestAuth',
-  description: 'Secure authentication with passkeys, OAuth, and device flow.',
+  title: 'SendMe',
+  description: 'Realtime chat — servers, channels, and direct messages.',
 };
 
 export default function RootLayout({
@@ -30,9 +34,18 @@ export default function RootLayout({
   return (
     <html
       lang='en'
-      className={`${manrope.variable} ${syne.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={cn(
+        'h-full antialiased',
+        manrope.variable,
+        syne.variable,
+        jetbrainsMono.variable,
+        'font-sans',
+        geist.variable,
+      )}
     >
-      <body className='min-h-full flex flex-col'>{children}</body>
+      <body className='min-h-full flex flex-col'>
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
     </html>
   );
 }
